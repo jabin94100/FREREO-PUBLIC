@@ -81,25 +81,29 @@ a{color:inherit}
 .btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
 .btn.sm{min-height:42px;padding:0 18px;font-size:14px}
 
+@media (min-width:1500px){:root{--wrap:1320px}}
+@media (min-width:1780px){:root{--wrap:1440px}}
 /* ---------- Hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;isolation:isolate;overflow:hidden;background:var(--night)}
+.hero{position:relative;min-height:min(82svh,860px);display:flex;align-items:flex-end;color:#fff;isolation:isolate;overflow:hidden;background:var(--night)}
 .hero-media{position:absolute;inset:0;z-index:-2}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:62% 30%;transform:scale(1.06);animation:drift 24s ease-out forwards}
 @keyframes drift{to{transform:scale(1)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(90deg,rgba(6,24,42,.94) 0%,rgba(6,24,42,.78) 38%,rgba(6,24,42,.25) 70%,rgba(6,24,42,.1) 100%),
+  linear-gradient(90deg,rgba(6,24,42,.72) 0%,rgba(6,24,42,.5) 34%,rgba(6,24,42,.14) 62%,rgba(6,24,42,0) 100%),
   linear-gradient(0deg,rgba(6,24,42,.95) 0%,rgba(6,24,42,0) 45%),
   linear-gradient(180deg,rgba(6,24,42,.55) 0%,rgba(6,24,42,0) 22%)}
 @media (max-width:719px){.hero::before{background:linear-gradient(0deg,rgba(6,24,42,.97) 0%,rgba(6,24,42,.82) 55%,rgba(6,24,42,.35) 100%)}}
-.hero-inner{padding:140px 0 56px}
+.hero-inner{padding:128px 0 44px}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--frost)}
 .eyebrow i{width:28px;height:1px;background:currentColor;opacity:.6}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,9vw,124px);line-height:.95;letter-spacing:-.02em;margin:22px 0 22px;max-width:11ch}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7.4vw,100px);line-height:.95;letter-spacing:-.02em;margin:18px 0 18px;max-width:11ch}
 .hero h1 em{font-style:italic;color:var(--frost);display:block}
 .hero h1 em span{background:linear-gradient(100deg,#fff 0%,var(--frost) 40%,var(--glacier-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{font-size:clamp(17px,1.6vw,20px);color:rgba(255,255,255,.82);max-width:34ch;margin:0 0 32px}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero-foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line-dark);display:grid;grid-template-columns:1fr;gap:18px}
+.hero h1,.hero .lead,.hero .eyebrow{text-shadow:0 2px 22px rgba(6,24,42,.55),0 1px 3px rgba(6,24,42,.35)}
+.hero h1 em span{text-shadow:none;filter:drop-shadow(0 2px 14px rgba(6,24,42,.5))}
+.hero-foot{margin-top:40px;padding-top:22px;border-top:1px solid var(--line-dark);display:grid;grid-template-columns:1fr;gap:18px}
 .vp{display:flex;gap:14px;align-items:flex-start}
 .vp .ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line-dark)}
 .vp .ico svg{width:20px;height:20px;color:var(--glacier-2)}
@@ -191,7 +195,7 @@ section{position:relative}
 .map-legend{position:absolute;left:18px;bottom:16px;display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:rgba(255,255,255,.7)}
 .map-legend span{display:inline-flex;align-items:center;gap:8px}
 .map-legend i{width:10px;height:10px;border-radius:50%;background:var(--glacier-2)}
-.map-legend i.r{background:transparent;border:1.5px dashed var(--glacier-2);border-radius:50%}
+.map-legend i.r{background:transparent;border:2px solid var(--copper-2);border-radius:50%}
 @media (max-width:600px){.map-legend{position:static;padding:0 18px 16px}.map-scale{display:none}.town text{font-size:14px}.map-tag{font-size:9.5px}}
 .map-tag{position:absolute;right:18px;top:16px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .town{cursor:pointer}
@@ -201,6 +205,22 @@ section{position:relative}
 .town.on text{fill:#fff}
 .town.minor text{display:none}
 .town.minor:hover text,.town.minor.on text{display:block}
+.map-card .mapgl{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.map-card.gl .mapgl{opacity:1;pointer-events:auto}
+.map-card.gl svg{visibility:hidden}
+.map-tag,.map-legend{z-index:2}
+.map-tag{pointer-events:none;text-shadow:0 1px 6px rgba(6,24,42,.8)}
+.map-card .mapgl .maplibregl-ctrl-group{background:rgba(6,24,42,.72);border-radius:12px;box-shadow:inset 0 0 0 1px var(--line-dark);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.mapgl .maplibregl-ctrl-group button+button{border-top:1px solid var(--line-dark)}
+.mapgl .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(1) brightness(1.4)}
+.map-card .mapgl .maplibregl-ctrl-attrib{background:rgba(6,24,42,.7);color:rgba(255,255,255,.6);font-size:10px}
+.map-card .mapgl .maplibregl-ctrl-attrib a{color:rgba(255,255,255,.8)}
+.mapgl .maplibregl-ctrl-attrib-button{filter:invert(1)}
+.mapgl .maplibregl-cooperative-gesture-screen{background:rgba(6,24,42,.72);font:600 15px var(--sans)}
+.base-mk{width:16px;height:16px;border-radius:50%;background:#e09a6c;border:2.5px solid #fff;box-shadow:0 0 0 7px rgba(200,120,74,.28)}
+.base-mk::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #e09a6c;animation:mkpulse 2.8s ease-out infinite}
+@keyframes mkpulse{from{transform:scale(1);opacity:.9}to{transform:scale(4.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.base-mk::after{animation:none}}
 .pulse{transform-origin:300px 300px;animation:pulse 3.6s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.1);opacity:.7}100%{transform:scale(1);opacity:0}}
 
@@ -496,16 +516,17 @@ a.cline:hover b{color:var(--glacier-2)}
           </defs>
           <rect width="600" height="600" fill="url(#grid)"/>
           <g id="contours" fill="none" stroke="rgba(159,214,247,.07)" stroke-width="1.2"></g>
-          <circle cx="300" cy="300" r="230" fill="url(#zoneFill)" stroke="#4bb4f0" stroke-width="1.5" stroke-dasharray="6 7"/>
+          <circle cx="300" cy="300" r="230" fill="url(#zoneFill)" stroke="#e09a6c" stroke-width="2"/>
           <circle cx="300" cy="300" r="131" fill="none" stroke="rgba(75,180,240,.25)" stroke-dasharray="2 6"/>
           <circle cx="300" cy="300" r="66" fill="none" stroke="rgba(75,180,240,.25)" stroke-dasharray="2 6"/>
-          <circle class="pulse" cx="300" cy="300" r="230" fill="none" stroke="#4bb4f0" stroke-width="2"/>
-          <text x="300" y="62" text-anchor="middle" fill="#9fd6f7" font-family="Manrope" font-size="11" font-weight="700" letter-spacing="2">35 KM</text>
+          <circle class="pulse" cx="300" cy="300" r="230" fill="none" stroke="#e09a6c" stroke-width="2"/>
+          <text x="300" y="62" text-anchor="middle" fill="#e09a6c" font-family="Manrope" font-size="11" font-weight="700" letter-spacing="2">35 KM</text>
           <g id="mb"></g>
           <g id="towns"></g>
           <g id="base"></g>
           <g class="map-scale" transform="translate(470 560)"><path d="M0 0h66" stroke="rgba(255,255,255,.6)" stroke-width="2"/><path d="M0-4v8M66-4v8" stroke="rgba(255,255,255,.6)" stroke-width="2"/><text x="33" y="-9" text-anchor="middle" fill="rgba(255,255,255,.6)" font-family="Manrope" font-size="11" font-weight="700">10 km</text></g>
         </svg>
+        <div class="mapgl" id="mapgl" aria-hidden="true"></div>
         <div class="map-legend"><span><i></i>Communes desservies</span><span><i class="r"></i>Rayon indicatif 35 km</span></div>
       </div>
 
@@ -701,6 +722,91 @@ document.documentElement.classList.add('js');
   var bt=el('text',{x:360,y:347,'text-anchor':'end',fill:'#fff','font-family':'Manrope','font-size':12.5,'font-weight':800,'paint-order':'stroke',stroke:'#08203a','stroke-width':4},bg);bt.textContent='Saint-Gervais-les-Bains';
   nodes['Saint-Gervais-les-Bains']=bg;
 
+  /* ---------- RELIEF MAP (MapLibre + OpenFreeMap + relief AWS Terrarium), SVG ci-dessus en secours ---------- */
+  var glSelect=null, card=$('.map-card'), glBox=$('#mapgl');
+  var ML='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl';
+  var DEM={type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:13,attribution:'Relief : Mapzen, AWS Terrain Tiles'};
+  function zoneRing(){
+    var c=[],R=RADIUS/6371,la=rad(BASE.lat),lo=rad(BASE.lon);
+    for(var i=0;i<=120;i++){var b=rad(i*3),la2=Math.asin(Math.sin(la)*Math.cos(R)+Math.cos(la)*Math.sin(R)*Math.cos(b)),lo2=lo+Math.atan2(Math.sin(b)*Math.sin(R)*Math.cos(la),Math.cos(R)-Math.sin(la)*Math.sin(la2));c.push([lo2*180/Math.PI,la2*180/Math.PI])}
+    return c;
+  }
+  function initGL(){
+    var ML_=window.maplibregl;if(!ML_)return;
+    var ring=zoneRing(), lons=ring.map(function(c){return c[0]}), lats=ring.map(function(c){return c[1]});
+    var bounds=[[Math.min.apply(0,lons),Math.min.apply(0,lats)],[Math.max.apply(0,lons),Math.max.apply(0,lats)]];
+    var FR=['Noto Sans Regular'],FB=['Noto Sans Bold'],FI=['Noto Sans Italic'];
+    var NONE='__aucune__', sel=NONE, isMajor=['==',['get','major'],1];
+    var style={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+      sources:{
+        omt:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>'},
+        dem:DEM, dem3d:DEM,
+        zone:{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[ring]}}},
+        outside:{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[0,40],[14,40],[14,52],[0,52],[0,40]],ring.slice().reverse()]}}},
+        towns:{type:'geojson',data:{type:'FeatureCollection',features:towns.map(function(x){return {type:'Feature',properties:{name:x.name,major:MAJOR.indexOf(x.name)>-1?1:0},geometry:{type:'Point',coordinates:[x.lon,x.lat]}}})}},
+        peak:{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[6.8652,45.8326]}}}
+      },
+      layers:[
+        {id:'bg',type:'background',paint:{'background-color':'#0b2944'}},
+        {id:'wood',type:'fill',source:'omt','source-layer':'landcover',filter:['==',['get','class'],'wood'],paint:{'fill-color':'#0a2a40','fill-opacity':.8}},
+        {id:'shade',type:'hillshade',source:'dem',paint:{'hillshade-shadow-color':'#01070f','hillshade-highlight-color':'#a9dcfa','hillshade-accent-color':'#041222','hillshade-exaggeration':.75,'hillshade-illumination-direction':315}},
+        {id:'ice',type:'fill',source:'omt','source-layer':'landcover',filter:['==',['get','class'],'ice'],paint:{'fill-color':'#e6f4ff','fill-opacity':.42}},
+        {id:'built',type:'fill',source:'omt','source-layer':'landuse',filter:['in',['get','class'],['literal',['residential','commercial','industrial']]],paint:{'fill-color':'#9fd6f7','fill-opacity':.08}},
+        {id:'water',type:'fill',source:'omt','source-layer':'water',paint:{'fill-color':'#1d93dc','fill-opacity':.55}},
+        {id:'river',type:'line',source:'omt','source-layer':'waterway',filter:['in',['get','class'],['literal',['river','canal']]],paint:{'line-color':'#4bb4f0','line-opacity':.6,'line-width':['interpolate',['linear'],['zoom'],8,.7,13,2.2]}},
+        {id:'road-minor',type:'line',source:'omt','source-layer':'transportation',minzoom:11,filter:['in',['get','class'],['literal',['tertiary','minor']]],paint:{'line-color':'#cfe8f8','line-opacity':.2,'line-width':['interpolate',['linear'],['zoom'],11,.5,14,1.6]}},
+        {id:'road',type:'line',source:'omt','source-layer':'transportation',filter:['in',['get','class'],['literal',['primary','secondary']]],paint:{'line-color':'#cfe8f8','line-opacity':.45,'line-width':['interpolate',['linear'],['zoom'],8,.6,13,2.2]}},
+        {id:'road-major',type:'line',source:'omt','source-layer':'transportation',filter:['in',['get','class'],['literal',['motorway','trunk']]],paint:{'line-color':'#e09a6c','line-opacity':.85,'line-width':['interpolate',['linear'],['zoom'],8,1.2,13,3.5]}},
+        {id:'border',type:'line',source:'omt','source-layer':'boundary',filter:['==',['get','admin_level'],2],paint:{'line-color':'#ffffff','line-opacity':.35,'line-width':1,'line-dasharray':[3,3]}},
+        {id:'outside',type:'fill',source:'outside',paint:{'fill-color':'#040f1c','fill-opacity':.74}},
+        {id:'zone-glow',type:'line',source:'zone',paint:{'line-color':'#e09a6c','line-width':12,'line-opacity':.22,'line-blur':6}},
+        {id:'zone-edge',type:'line',source:'zone',paint:{'line-color':'#06182a','line-width':5.5,'line-opacity':.7}},
+        {id:'zone-line',type:'line',source:'zone',paint:{'line-color':'#f0a574','line-width':2.6}},
+        {id:'zone-label',type:'symbol',source:'zone',layout:{'symbol-placement':'line','symbol-spacing':280,'text-field':'ZONE D’INTERVENTION · 35 KM','text-font':FB,'text-size':10.5,'text-letter-spacing':.18,'text-offset':[0,-1.1],'text-keep-upright':true},paint:{'text-color':'#f0a574','text-halo-color':'#040f1c','text-halo-width':2}},
+        {id:'town-dot',type:'circle',source:'towns',filter:['!=',['get','name'],'Saint-Gervais-les-Bains'],paint:{'circle-radius':['case',isMajor,4.5,3],'circle-color':'#9fd6f7','circle-stroke-color':'#06182a','circle-stroke-width':1.5}},
+        {id:'town-sel',type:'circle',source:'towns',filter:['==',['get','name'],NONE],paint:{'circle-radius':8,'circle-color':'#ffffff','circle-stroke-color':'#4bb4f0','circle-stroke-width':3}},
+        {id:'town-label',type:'symbol',source:'towns',filter:isMajor,layout:{'text-field':['get','name'],'text-font':FB,'text-size':['case',['==',['get','name'],'Saint-Gervais-les-Bains'],14,12],'text-anchor':'top','text-offset':[0,.9],'text-padding':4},paint:{'text-color':'#ffffff','text-halo-color':'#06182a','text-halo-width':1.8}},
+        {id:'peak-dot',type:'circle',source:'peak',paint:{'circle-radius':4,'circle-color':'#ffffff','circle-stroke-color':'#06182a','circle-stroke-width':1.5}},
+        {id:'peak-label',type:'symbol',source:'peak',layout:{'text-field':'Mont Blanc\n4 806 m','text-font':FI,'text-size':13,'text-line-height':1.15,'text-justify':'left','text-anchor':'left','text-offset':[.75,0],'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':'#ffffff','text-halo-color':'#06182a','text-halo-width':2}}
+      ]};
+    var map;
+    try{
+      map=new ML_.Map({container:glBox,style:style,bounds:bounds,fitBoundsOptions:{padding:{top:30,bottom:62,left:28,right:28}},pitch:30,bearing:-8,maxPitch:70,minZoom:7,maxZoom:15,
+        attributionControl:{compact:true},cooperativeGestures:true,dragRotate:true,
+        locale:{'CooperativeGesturesHandler.WindowsHelpText':'Ctrl + molette pour zoomer sur la carte','CooperativeGesturesHandler.MacHelpText':'⌘ + molette pour zoomer sur la carte','CooperativeGesturesHandler.MobileHelpText':'Utilisez deux doigts pour déplacer la carte','NavigationControl.ZoomIn':'Zoomer','NavigationControl.ZoomOut':'Dézoomer','NavigationControl.ResetBearing':'Réorienter vers le nord'}});
+    }catch(e){return}
+    var home={center:map.getCenter(),zoom:map.getZoom(),pitch:30,bearing:-8};
+    map.addControl(new ML_.NavigationControl({visualizePitch:true}),'top-left');
+    var mk=document.createElement('div');mk.className='base-mk';mk.setAttribute('aria-hidden','true');
+    new ML_.Marker({element:mk}).setLngLat([BASE.lon,BASE.lat]).addTo(map);
+    var fail=setTimeout(function(){map.remove()},15000);
+    map.on('load',function(){
+      clearTimeout(fail);
+      try{map.setTerrain({source:'dem3d',exaggeration:1.35})}catch(e){}
+      home={center:map.getCenter(),zoom:map.getZoom(),pitch:map.getPitch(),bearing:map.getBearing()};
+      card.classList.add('gl');
+      var at=glBox.querySelector('.maplibregl-ctrl-attrib');if(at)at.classList.remove('maplibregl-compact-show');
+      map.on('click','town-dot',function(e){var n=e.features[0].properties.name,x=towns.filter(function(y){return y.name===n})[0];if(x)choose(x)});
+      map.on('mouseenter','town-dot',function(){map.getCanvas().style.cursor='pointer'});
+      map.on('mouseleave','town-dot',function(){map.getCanvas().style.cursor=''});
+      var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      glSelect=function(name){
+        sel=name||NONE;
+        map.setFilter('town-sel',['==',['get','name'],sel]);
+        map.setFilter('town-label',['any',isMajor,['==',['get','name'],sel]]);
+        var x=towns.filter(function(y){return y.name===name})[0];
+        var to=x?{center:[x.lon,x.lat],zoom:11.6,pitch:58,bearing:-20}:home;
+        if(still)map.jumpTo(to);else map.flyTo(Object.assign({duration:1800,essential:false},to));
+      };
+    });
+  }
+  function loadGL(){
+    var l=document.createElement('link');l.rel='stylesheet';l.href=ML+'.css';l.integrity='sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V';l.crossOrigin='anonymous';document.head.appendChild(l);
+    var s=document.createElement('script');s.src=ML+'.js';s.integrity='sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj';s.crossOrigin='anonymous';s.onload=initGL;document.head.appendChild(s);
+  }
+  if('IntersectionObserver' in window){var mio=new IntersectionObserver(function(es){if(es[0].isIntersecting){mio.disconnect();loadGL()}},{rootMargin:'600px 0px'});mio.observe(card)}
+  else loadGL();
+
   /* ---------- ELIGIBILITY ---------- */
   var input=$('#cityInput'), sugg=$('#sugg'), result=$('#result'), hits=[], active=-1;
   var ICON_OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
@@ -726,7 +832,7 @@ document.documentElement.classList.add('js');
   sugg.addEventListener('mousedown',function(e){var li=e.target.closest('li');if(li){e.preventDefault();choose(hits[+li.dataset.i])}});
   $('#checkForm').addEventListener('submit',function(e){e.preventDefault();var h=search(input.value);if(h.length)choose(h[0]);else if(input.value.trim())notFound(input.value.trim())});
 
-  function highlight(name){Object.keys(nodes).forEach(function(k){nodes[k].classList.toggle('on',k===name)})}
+  function highlight(name){Object.keys(nodes).forEach(function(k){nodes[k].classList.toggle('on',k===name)});if(glSelect)glSelect(name)}
   function choose(t){
     input.value=t.name;hits=[];render();highlight(t.name);
     var d=Math.max(0,Math.round(t.km));
