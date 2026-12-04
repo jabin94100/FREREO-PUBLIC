@@ -34,7 +34,7 @@
   --wrap:1200px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
 body{margin:0;background:var(--snow);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -295,8 +295,8 @@ section{position:relative}
 .f textarea{min-height:140px;resize:vertical}
 .f select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2353687b' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
 .f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--glacier);background:#fff;box-shadow:0 0 0 4px rgba(29,147,220,.15)}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills{position:relative;display:flex;flex-wrap:wrap;gap:8px}
+.pills input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .pills label{margin:0;cursor:pointer;font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);color:var(--navy-2);background:var(--snow);transition:all .2s}
 .pills input:checked+label{background:var(--navy);border-color:var(--navy);color:#fff}
 .pills input:focus-visible+label{outline:3px solid var(--glacier-2);outline-offset:2px}
