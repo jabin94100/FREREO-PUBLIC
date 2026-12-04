@@ -1,0 +1,3 @@
+# Secrets et données serveur : ne jamais publier (le dépôt est public)
+private/smtp2go.php
+private/rate/
